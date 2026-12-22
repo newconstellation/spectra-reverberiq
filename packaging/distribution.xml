@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>SPECTRA VERBERIQ @VERSION@ (test build)</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <os-version min="11.0"/>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <!--aax-->
+        <line choice="aax"/>
+        <!--/aax-->
+    </choices-outline>
+    <choice id="au" title="Audio Unit (Logic, GarageBand, …)" description="Installs SPECTRA VERBERIQ.component in /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="@ID@.au"/>
+    </choice>
+    <choice id="vst3" title="VST3" description="Installs SPECTRA VERBERIQ.vst3 in /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="@ID@.vst3"/>
+    </choice>
+    <!--aax-->
+    <choice id="aax" title="AAX (Pro Tools Developer only)" description="Installs SPECTRA VERBERIQ.aaxplugin in /Library/Application Support/Avid/Audio/Plug-Ins. This test build is not signed for regular Pro Tools, which will refuse to load it. Untick this unless you use Pro Tools Developer.">
+        <pkg-ref id="@ID@.aax"/>
+    </choice>
+    <!--/aax-->
+    <pkg-ref id="@ID@.au" version="@VERSION@">au.pkg</pkg-ref>
+    <pkg-ref id="@ID@.vst3" version="@VERSION@">vst3.pkg</pkg-ref>
+    <!--aax-->
+    <pkg-ref id="@ID@.aax" version="@VERSION@">aax.pkg</pkg-ref>
+    <!--/aax-->
+</installer-gui-script>

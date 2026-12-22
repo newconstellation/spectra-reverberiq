@@ -55,6 +55,28 @@ jobs:
           $PV --strictness-level 8 --skip-gui-tests --validate-in-process \
             "build/SpectraVerberiq_artefacts/Release/AU/SPECTRA VERBERIQ.component"
 
+      - name: Test installer
+        run: SH_BUILD_DIR=build packaging/build_installer.sh --no-build
+
+      - name: Install it and check
+        run: |
+          rm -rf ~/Library/Audio/Plug-Ins/Components/SPECTRA* ~/Library/Audio/Plug-Ins/VST3/SPECTRA*
+          sudo installer -pkg dist/SPECTRA-VERBERIQ-*-macOS.pkg -target /
+          for b in "/Library/Audio/Plug-Ins/Components/SPECTRA VERBERIQ.component" \
+                   "/Library/Audio/Plug-Ins/VST3/SPECTRA VERBERIQ.vst3" \
+                   "/Library/Application Support/Avid/Audio/Plug-Ins/SPECTRA VERBERIQ.aaxplugin"; do
+            codesign --verify --deep --strict "$b"
+            lipo -archs "$b/Contents/MacOS/SPECTRA VERBERIQ"
+          done
+          sleep 5
+          auval -v aufx Vrq1 Sptr | tail -5
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPECTRA-VERBERIQ-test-installer
+          path: dist/*.pkg
+
       - name: Upload plugins
         uses: actions/upload-artifact@v4
         with:

@@ -204,6 +204,13 @@ in regular Pro Tools, until it is PACE-signed. Install it with:
 For the universal (Apple Silicon + Intel) build the CI uses, add
 `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"`.
 
+**Test installer.** `packaging/build_installer.sh` builds a universal Release
+and `dist/SPECTRA-VERBERIQ-<version>-macOS.pkg` with the AU, VST3 and AAX.
+GitHub makes one on every push to main (Actions > the run > Artifacts) and
+installs it on a clean Mac as a check. It is unsigned: macOS blocks it once,
+then System Settings > Privacy & Security > Open Anyway. The script's header
+lists the variables for signing and notarizing.
+
 `vrq_render in.wav out.wav [name=value ...]` runs the plugin's whole chain
 offline and writes 32-bit float stereo; `distamt=0 bloomamt=0` gives the
 same room standing still, for comparison.
